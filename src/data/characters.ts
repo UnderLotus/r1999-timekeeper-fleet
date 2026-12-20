@@ -254,7 +254,7 @@ export const characters: CharacterDef[] = [
     "baseId": "3155",
     "names": {
       "zh-CN": "狩勋女巫红弩箭",
-      "zh-TW": "狩勛女巫紅弩箭",
+      "zh-TW": "狩勳女巫紅弩箭",
       "en-US": "Huntsworn Lilya",
       "ja-JP": "狩勲ウィッチ リーリャ",
       "ko-KR": "사냥 서약의 마녀 릴리아"
@@ -1895,6 +1895,13 @@ export const characters: CharacterDef[] = [
         "name": "心之盈亏",
         "nameEn": "The Wax and Wane of the Heart",
         "released": true
+      },
+      {
+        "id": "30880001",
+        "type": "skin",
+        "name": "塞梅尔维斯的往日",
+        "nameEn": "Portrait of the Past",
+        "released": true
       }
     ],
     "defaultVariant": "308801"
@@ -2459,6 +2466,13 @@ export const characters: CharacterDef[] = [
         "type": "skin",
         "name": "完美的流体",
         "nameEn": "A Gift of Nourishment",
+        "released": true
+      },
+      {
+        "id": "30660001",
+        "type": "skin",
+        "name": "37的往日",
+        "nameEn": "Portrait of the Past",
         "released": true
       }
     ],
