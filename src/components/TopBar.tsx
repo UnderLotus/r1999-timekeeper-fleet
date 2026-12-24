@@ -1,7 +1,17 @@
-import { Check, Eye, EyeOff, ImageDown, RotateCcw, Share2 } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  Eye,
+  EyeOff,
+  ImageDown,
+  RotateCcw,
+  ScanLine,
+  Share2,
+} from "lucide-react";
 import { getUiText } from "../i18n/ui";
 import type { LangCode } from "../i18n/ui";
 import { Btn } from "../utils/design";
+import { RUBBING_URL } from "../utils/site-links";
 import { LangSwitcher } from "./LangSwitcher";
 export function TopBar({
   lang,
@@ -29,6 +39,21 @@ export function TopBar({
     <header className="topbar">
       <div className="topbar__brand">
         <span className="topbar__title">{t("appTitle")}</span>
+        <a
+          className="topbar__rubbing-link"
+          href={RUBBING_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={t("rubbingTitle")}
+        >
+          <ScanLine size={14} aria-hidden="true" />
+          <span>{t("rubbingShort")}</span>
+          <ArrowUpRight
+            size={12}
+            className="topbar__rubbing-link-arrow"
+            aria-hidden="true"
+          />
+        </a>
       </div>
       <LangSwitcher value={lang} onChange={onLang} />
       <Btn

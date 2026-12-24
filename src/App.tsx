@@ -1,4 +1,4 @@
-import { Github } from "lucide-react";
+import { ArrowUpRight, Github, ScanLine } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CharacterEditor } from "./components/CharacterEditor";
 import { AppDialogs, type DialogState } from "./components/AppDialogs";
@@ -6,6 +6,7 @@ import { ExportCanvas } from "./components/ExportCanvas";
 import type { ExportMode } from "./types/export";
 import { PoolControls } from "./components/PoolControls";
 import { PoolGrid } from "./components/PoolGrid";
+import { RelatedTools } from "./components/RelatedTools";
 import { SkinPicker } from "./components/SkinPicker";
 import { TeamBoard } from "./components/TeamBoard";
 import { TopBar } from "./components/TopBar";
@@ -27,6 +28,7 @@ import {
   type SharePreviewSession,
   type SharePreviewStoreState,
 } from "./utils/share-preview-session";
+import { RUBBING_URL, SITE_URL } from "./utils/site-links";
 import { consumeStorageError, STORAGE_ERROR_EVENT } from "./utils/storage";
 import "./styles/tokens.css";
 import "./styles/design-system.css";
@@ -37,8 +39,6 @@ import "./styles/insight-glyph.css";
 import "./styles/character-card.css";
 import "./styles/team-slot.css";
 import "./styles/export-canvas.css";
-
-const SITE_URL = "https://underlotus.github.io";
 
 type EditorState = {
   id: string;
@@ -117,6 +117,9 @@ export default function App(): React.JSX.Element {
     revealFuture,
   });
   const psychubeOwnershipStatus = poolView.psychubeOwnership.status;
+  const hasAnyOwned =
+    Object.keys(profile.characters).length > 0 ||
+    Object.keys(profile.psychubes).length > 0;
   useEffect(() => {
     document.title = t("appTitle");
     document.documentElement.lang = lang;
@@ -370,6 +373,25 @@ export default function App(): React.JSX.Element {
           onPsychubeImprintDefault={store.setPsychubeImprintDefault}
           onSetAllPsychubesOwned={store.setAllPsychubesOwned}
         />
+        {!isPreviewActive && !hasAnyOwned && (
+          <div className="rubbing-guide" role="note">
+            <ScanLine
+              size={15}
+              className="rubbing-guide__icon"
+              aria-hidden="true"
+            />
+            <span className="rubbing-guide__text">{t("rubbingHint")}</span>
+            <a
+              className="rubbing-guide__link"
+              href={RUBBING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>{t("rubbingHintAction")}</span>
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+          </div>
+        )}
         <PoolGrid
           view={poolView}
           lang={lang}
@@ -429,6 +451,7 @@ export default function App(): React.JSX.Element {
         />
       </section>
       <footer className="page-footer">
+        <RelatedTools lang={lang} current="fleet" />
         <a
           className="repo-banner"
           href={SITE_URL}
